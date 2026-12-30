@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:url" content="https://theartofinvitation.github.io/Harsh-and-Palak/">
 <meta property="og:title" content="Harsh &amp; Palak are getting married"><meta property="og:description" content="Sunday, 31 January 2027 · Manratan Resort, Narsinghgarh">
-<meta property="og:image" content="https://theartofinvitation.github.io/Harsh-and-Palak/share.jpg?v=e2005fdb"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://theartofinvitation.github.io/Harsh-and-Palak/share.jpg?v=cd8c0356"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Amita;font-weight:400;src:url(amita-devanagari-400-normal.woff2?v=b89c887b);unicode-range:U+0900-097F,U+200C-200D,U+25CC}
@@ -152,7 +152,7 @@ html:not(.fx) #pin{-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-grad
 <section id="stage" aria-label="Invitation"><div id="pin">
  <div class="fit">
   <div class="live" id="sky"></div>
-  <div class="live" id="scene"><img data-src="scene.webp?v=b15acfce" alt="Harsh and Palak, painted, before a domed marble pavilion with dancers, musicians and an elephant"><video id="alive" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="live" id="veill" style="left:-18.889%;top:0;width:36.667%;transform-origin:187.9% 85%"><img data-src="c-bl.webp?v=f2e53e30" alt=""></div><div class="live" id="veilr" style="left:82.222%;top:0;width:36.667%;transform-origin:-87.9% 85%"><img data-src="c-br.webp?v=0374d3cd" alt=""></div>
+  <div class="live" id="scene"><img data-src="scene.webp?v=db170d59" alt="Harsh and Palak, painted, before a domed marble pavilion with dancers, musicians and an elephant"><video id="alive" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="live" id="veill" style="left:-18.889%;top:0;width:36.667%;transform-origin:187.9% 85%"><img data-src="c-bl.webp?v=f2e53e30" alt=""></div><div class="live" id="veilr" style="left:82.222%;top:0;width:36.667%;transform-origin:-87.9% 85%"><img data-src="c-br.webp?v=0374d3cd" alt=""></div>
   <div id="shutters" aria-hidden="true">
    <canvas class="full shut" id="veil" width="540" height="1080"></canvas><div class="full shut" id="haze"></div>
    <div class="shut" id="gate"><div class="leaf l"><img data-src="g-dl.webp?v=1c00cfc8" alt=""><img class="turned" data-src="g-dl2.webp?v=a2856864" alt=""><i></i></div><div class="leaf r"><img data-src="g-dr.webp?v=5495a33e" alt=""><img class="turned" data-src="g-dr2.webp?v=e0a4dc9c" alt=""><i></i></div></div>
@@ -304,7 +304,7 @@ const gateIn=Promise.all([load('g-bow','g-b0','g-b1','g-b2','g-b3','g-b4'),...[.
 const gardenIn=gateIn.then(()=>{root.classList.add('near');return Promise.all([part(e=>e.closest('#pin')),load('c-al','c-ar','c-bl','c-br')])}).then(()=>{has.garden=true;cloth(0,0)});
 const alive=$('alive'),live=()=>{if(still||!alive.src||document.hidden||!(going||state.open)||scrollY>innerHeight*1.3)return alive.pause();alive.play().catch(()=>{})};   // refused or slow: the still picture simply stays
 alive.muted=true;alive.addEventListener('playing',()=>alive.classList.add('on'));addEventListener('scroll',live,{passive:true});document.addEventListener('visibilitychange',live);
-gardenIn.then(()=>{if(!still){alive.src='scene.mp4?v=954ff099';alive.preload='auto';live()}});
+gardenIn.then(()=>{if(!still){alive.src='scene.mp4?v=96e2855b';alive.preload='auto';live()}});
 const restIn=gardenIn.then(()=>{root.classList.add('rest');later.forEach(f=>f());return part(()=>1)});
 const settle=()=>{if(state.open)return;state.open=true;live();root.classList.add('open');root.classList.remove('locked')};
 const sound=on=>{if(on){music.volume=.55;music.play().then(()=>$('sound').setAttribute('aria-pressed',true)).catch(()=>{})}else{music.pause();$('sound').setAttribute('aria-pressed',false)}};
