@@ -95,19 +95,19 @@ html:not([lang=hi]) .host{font-size:1.16em;color:var(--green)}#call .to{margin-t
 #call .flor{margin:5cqw auto 3cqw}
 .lock{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 3.4cqw;color:var(--green)}.lock .m,.lock .y{grid-column:1/-1}.lock .s{border-block:1.2px solid var(--gold);padding:1.2cqw 0;white-space:nowrap}.lock b{font:400 15cqw/1.12 Caslon,serif;color:var(--rani)}.lock+.where{margin-top:2.6cqw}
 [lang=en] .hi{display:none}
-#photo{position:relative;padding-top:20cqw}#photo h2+p{margin-top:.8cqw}
+#photo{position:relative;padding:20cqw 0 17cqw}#photo h2+p{margin-top:.8cqw}
 .halo2{position:absolute;left:-13cqw;top:47cqw;width:126cqw;opacity:.62}
 .frame{position:relative;width:80cqw;margin:4cqw auto 0;aspect-ratio:709/921}
 .frame .pic{position:absolute;inset:0;opacity:0}.ready .pic{opacity:1}
-#leaf{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;transition:opacity .9s;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.shown #leaf{opacity:0;pointer-events:none}
-.posy{position:relative;z-index:2;width:108cqw;margin:-35cqw -4cqw 0;pointer-events:none}#photo .link{margin-top:0}#photo>.txt+.txt{margin-top:0}
+#leaf{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .9s,visibility 0s 2.5s;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.shown #leaf{opacity:0;visibility:hidden}
+#photo .link{margin-top:6cqw}#photo>.txt+.txt{margin-top:0}
 #count{position:relative;padding-top:20cqw}#count h2{max-width:52cqw;margin-inline:auto}#count .how{margin-top:1cqw}
-.lanl{left:-6cqw;top:-26cqw;width:33cqw}.lanr{right:-6cqw;top:-26cqw;width:33cqw}
+.lanl{left:-6cqw;top:-24cqw;width:33cqw}.lanr{right:-6cqw;top:-24cqw;width:33cqw}
 .scr{position:relative;margin:5cqw -4cqw 2cqw;padding:5.4cqw 0 4.6cqw;border-radius:14px;background:#fffbf4;box-shadow:0 0 0 1.5px var(--gold),0 0 0 5px #fbf4e6,0 0 0 6px #d8b469,0 10px 24px #554d0533;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.scr dl{opacity:0}.scr.ready dl{opacity:1}
 .scr dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.scr dl>div{display:flex;flex-direction:column-reverse}.scr dl>div+div{border-left:1px solid #d8b46999}
 .scr dd{margin:0;font:400 clamp(34px,10.6cqw,50px)/1.1 Caslon,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--rani)}.scr dt{font-size:max(13px,3.6cqw);line-height:1.5}
-#foil{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;touch-action:pan-y;cursor:grab;transition:opacity .9s}
-.scr.shown #foil{opacity:0;pointer-events:none}.scr.shown dd{animation:tick .9s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--n)*.12s)}
+#foil{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;touch-action:none;cursor:grab;transition:opacity .9s,visibility 0s 2.5s}
+.scr.shown #foil{opacity:0;visibility:hidden}.scr.shown dd{animation:tick .9s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--n)*.12s)}
 .scr dd.t{animation:tick .55s cubic-bezier(.2,.8,.3,1)}@keyframes tick{from{transform:translateY(38%);opacity:0}}
 #events{position:relative;padding-top:24cqw}#events ol{list-style:none;margin:5cqw 7cqw 0 6cqw;padding:0}
 #events li{position:relative;display:grid;grid-template-columns:23cqw 1fr;gap:9cqw;padding-bottom:10cqw}#events li:last-child{padding-bottom:0}
@@ -198,7 +198,6 @@ html:not(.fx) #pin{-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-grad
 <section id="photo"><div class="halo2"><img class="turn" data-src="mandala.webp?v=a1aa1d95" alt=""></div>
  <div class="txt"><h2 data-t="look">The happy couple</h2><p id="cue" data-t="cue">Rub the gold leaf with your finger</p></div>
  <div class="frame"><img class="pic" data-src="pic.webp?v=776995bb" alt="Harsh and Palak in a gold palace arch"><canvas id="leaf"></canvas></div>
- <div class="posy"><div data-p="-.04"><img data-src="posy.webp?v=5712dfed" alt=""></div></div>
  <div class="txt"><button id="reveal" class="link" data-t="reveal">Show the photo</button></div>
 </section>
 
@@ -327,12 +326,13 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!music.pau
 let flake=()=>{};   // crumbs of leaf, switched on with the other motion
 const scratch=({cv,box,img,cut,brush,enough,done})=>{
   const x=cv.getContext('2d',{willReadFrequently:true});let last=null,rubs=0,w0=0,bare=0;const clear=()=>{const D=x.getImageData(0,0,cv.width,cv.height).data;let c=0,m=0;for(let i=3;i<D.length;i+=4*37){m++;if(D[i]<40)c++}return c/m};
-  const lay=()=>{const w=cv.offsetWidth,ht=cv.offsetHeight,d=Math.min(2,devicePixelRatio||1);if(!w||box.classList.contains('shown')||w===w0)return;w0=w;cv.width=w*d;cv.height=ht*d;x.drawImage(img,...cut(img.naturalWidth,img.naturalHeight,w/ht),0,0,cv.width,cv.height);bare=clear();box.classList.add('ready')};
+  const lay=()=>{const w=cv.offsetWidth,ht=cv.offsetHeight,d=Math.min(2,devicePixelRatio||1);if(!w||!img.naturalWidth||box.classList.contains('shown')||w===w0)return;w0=w;cv.width=w*d;cv.height=ht*d;x.drawImage(img,...cut(img.naturalWidth,img.naturalHeight,w/ht),0,0,cv.width,cv.height);bare=clear();box.classList.add('ready')};
   const rub=ev=>{const b=cv.getBoundingClientRect(),k=cv.width/b.width,p=[(ev.clientX-b.left)*k,(ev.clientY-b.top)*k],q=last||p,R=brush*k;
     x.globalCompositeOperation='destination-out';const n=Math.ceil(Math.hypot(p[0]-q[0],p[1]-q[1])/(R*.25))+1;
     for(let i=0;i<n;i++){const t=n<2?1:i/(n-1),cx=q[0]+(p[0]-q[0])*t,cy=q[1]+(p[1]-q[1])*t;x.beginPath();for(let a=0;a<14;a++){const r=R*(.78+Math.random()*.4),g=a/14*6.283;x.lineTo(cx+r*Math.cos(g),cy+r*Math.sin(g))}x.fill()}
     x.globalCompositeOperation='source-over';last=p;flake(ev.clientX,ev.clientY);
     if(++rubs%8===0&&(clear()-bare)/(1-bare)>enough)done()};
+  cv.addEventListener('touchmove',ev=>{if(ev.cancelable)ev.preventDefault()},{passive:false});   // the page stays still while the leaf is rubbed
   cv.addEventListener('pointerdown',ev=>{if(cv.setPointerCapture)cv.setPointerCapture(ev.pointerId);last=null;rub(ev)});
   cv.addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse'&&!ev.buttons)return;rub(ev)});
   for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>last=null);
@@ -343,7 +343,7 @@ const show=()=>{state.shown=true;box.classList.add('shown');$('cue').textContent
 const gilt=new Image();later.push(()=>gilt.src='leaf.webp?v=6fa429c4');
 scratch({cv:$('leaf'),box,img:gilt,cut:(W,H)=>[0,0,W,H],brush:25,enough:.42,done:show});
 $('reveal').addEventListener('click',show);
-const count=()=>{state.count=true;$('scr').classList.add('ready','shown');$('how').textContent=TEXT[lang].when;$('peek').style.display='none'};
+const count=()=>{state.count=true;$('scr').classList.add('ready','shown');$('how').style.minHeight=$('how').offsetHeight+'px';$('how').textContent=TEXT[lang].when;$('peek').style.display='none'};
 const sheet=new Image();later.push(()=>sheet.src='foil.jpg?v=9b9668a9');
 scratch({cv:$('foil'),box:$('scr'),img:sheet,cut:(W,H,a)=>{const w=Math.min(W,H*a),t=w/a;return[(W-w)/2,(H-t)/2,w,t]},brush:20,enough:.45,done:count});
 $('peek').addEventListener('click',count);
